@@ -1,20 +1,13 @@
 
 import { useState } from 'react';
-import PayPalButton from './components/PayPalButton';
 import Generator from './components/Generator';
 import { jsPDF } from "jspdf";
 // import { auth, db } from './firebase'; // Will use later
 
 function App() {
-  const [isPaid, setIsPaid] = useState(false);
+  const isPaid = true;
   const [generatedLetter, setGeneratedLetter] = useState('');
   const [isCopied, setIsCopied] = useState(false);
-
-  const handlePaymentSuccess = (details: any) => {
-    console.log("Payment Successful!", details);
-    setIsPaid(true);
-    alert("Payment Successful! Premium features unlocked.");
-  };
 
   const handleGenerateSuccess = (letter: string) => {
     setGeneratedLetter(letter);
@@ -71,11 +64,8 @@ function App() {
               <span className="text-2xl font-bold text-blue-600 tracking-tight">JobWinning.ai</span>
             </div>
             <div className="flex items-center space-x-4">
-              {!isPaid && (
-                <span className="text-sm text-slate-500 hidden sm:block">Get Premium for Unlimited Access</span>
-              )}
               <button className="bg-blue-600 text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                {isPaid ? "Dashboard" : "Get Started"}
+                Get Started
               </button>
             </div>
           </div>
@@ -142,51 +132,9 @@ function App() {
                 Download PDF
               </button>
             </div>
-            {!isPaid && (
-              <div className="mt-8 bg-blue-50 p-4 rounded-lg border border-blue-100 flex items-center justify-between">
-                <p className="text-sm text-blue-800">Want to edit this, remove watermark, or use premium templates?</p>
-                <a href="#pricing" className="text-sm font-bold text-blue-600 hover:text-blue-800 underline">Upgrade now</a>
-              </div>
-            )}
           </div>
         </div>
       )}
-
-      {/* Pricing / Payment Section */}
-      <div className="bg-slate-50 py-20" id="pricing">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
-            <div className="px-6 py-8 sm:p-10 sm:pb-6 text-center">
-              <h3 className="text-2xl font-bold text-slate-900">Unlock Premium Access</h3>
-              <p className="mt-4 text-slate-500">One-time payment. No subscription.</p>
-              <div className="mt-4 flex items-baseline justify-center text-6xl font-extrabold text-blue-600">
-                $9
-                <span className="ml-1 text-2xl font-medium text-slate-500">/ lifetime</span>
-              </div>
-            </div>
-            <div className="px-6 pt-6 pb-8 sm:px-10 sm:py-10 bg-slate-50 border-t border-slate-100">
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-center">
-                  <svg className="h-5 w-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                  Unlimited AI Generations
-                </li>
-                <li className="flex items-center">
-                  <svg className="h-5 w-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                  Premium Templates
-                </li>
-                <li className="flex items-center">
-                  <svg className="h-5 w-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                  Save & Edit History
-                </li>
-              </ul>
-              <div className="w-full flex justify-center">
-                <PayPalButton amount="9.00" onSuccess={handlePaymentSuccess} />
-              </div>
-              <p className="text-xs text-center text-slate-400 mt-4">Secure payment via PayPal</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
