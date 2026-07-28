@@ -11,7 +11,7 @@ const PayPalButton: React.FC<PayPalButtonProps> = ({ amount, onSuccess }) => {
         <PayPalScriptProvider options={{ clientId: "test" }}> {/* Replace "test" with your actual Client ID */}
             <PayPalButtons
                 style={{ layout: "horizontal" }}
-                createOrder={(data, actions) => {
+                createOrder={(_, actions) => {
                     return actions.order.create({
                         intent: "CAPTURE",
                         purchase_units: [
@@ -24,7 +24,7 @@ const PayPalButton: React.FC<PayPalButtonProps> = ({ amount, onSuccess }) => {
                         ],
                     });
                 }}
-                onApprove={(data, actions) => {
+                onApprove={(_, actions) => {
                     if (actions.order) {
                         return actions.order.capture().then((details) => {
                             onSuccess(details);

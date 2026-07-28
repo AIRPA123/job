@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import PayPalButton from './components/PayPalButton';
 import Generator from './components/Generator';
 import { jsPDF } from "jspdf";
